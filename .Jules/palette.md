@@ -1,3 +1,6 @@
 ## 2024-05-18 - Calculator Input Display Accessibility
 **Learning:** Input fields (`<input type="text">`) used strictly as state displays for custom interactive components (like calculators) trigger unwanted mobile keyboard popups and confuse screen readers since they appear editable but are meant to be manipulated via separate on-screen buttons.
 **Action:** Always add the `readonly` attribute and an appropriate `aria-label` (e.g., "Calculation result") to input fields used as pure displays in order to improve accessibility, maintain state synchronization, and prevent mobile keyboard interference.
+## 2026-06-19 - Redundant Screen Reader Announcements on Timeline Images
+**Learning:** When images (like timeline icons) are immediately followed by descriptive text or titles (e.g., 'School Student (2010 - 2020)'), giving the image an `alt` text matching the title creates a repetitive, noisy experience for screen reader users (e.g., 'School Student, image. School Student 2010 to 2020').
+**Action:** Treat such illustrative images as purely decorative by setting `alt=""` and explicitly adding `aria-hidden="true"` to hide them from the accessibility tree, thereby streamlining the screen reader output while maintaining the visual design.
